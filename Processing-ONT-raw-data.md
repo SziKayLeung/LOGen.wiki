@@ -1,5 +1,3 @@
-# Processing ONT raw data
-
 To set-up scripts:  
 `export PATH=$PATH:<path_to_LOGen>/assist_ont_processing`
 
