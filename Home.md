@@ -1,0 +1,25 @@
+Welcome to the **LO**ng-read **Gen**eral scripts wiki!
+
+This is a GitHub repo of (mostly independent) Python/R scripts that I developed to analyse data from long-read sequencing experiments. Purpose of scripts vary from generating txt files to run community tools (example pipelines), generating plots post-SQANTI, running differential expression analyses to more custom applications.  
+
+#
+###  Processing ONT raw data
+
+
+#
+###  Data exploration post-SQANTI
+Below listed are features that can be explored on `<sample>_classification.txt` generated from [SQANTI](https://github.com/ConesaLab/SQANTI3). 
+
+*  [number of isoforms by structural category](https://github.com/SziKayLeung/LOGen/blob/master/transcriptome_stats/plot_basic_stats.R) 
+*  [correlate exon number, gene length with isoform number](https://github.com/SziKayLeung/LOGen/blob/master/transcriptome_stats/corr_exon_length_num.R)
+*  [identify long-non-coding RNA isoforms](https://github.com/SziKayLeung/LOGen/blob/master/transcriptome_stats/identify_lncRNA.R)
+*  [plot and test the number of isoforms with/without certain features](https://github.com/SziKayLeung/LOGen/blob/master/transcriptome_stats/plot_hist_cage_SS_peaks.R) (i.e. within/without 50bp of CAGE peak/TSS/TTS)
+
+To run functions, read in `<sample>_classification.txt` file using:
+* `SQANTI_class_preparation(<sample>_classification.txt, standard)` if expression columns are included in the file (after running --FL_count in SQANTI)
+* `SQANTI_class_preparation(<sample>_classification.txt, nstandard)` if expression is not included
+#
+
+###  Differential expression analysis
+Current script dump to maintain. Scripts to input results after running tappAS, running linear regression etc...
+#
