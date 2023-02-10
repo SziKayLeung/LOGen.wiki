@@ -1,40 +1,46 @@
-# Processing ONT raw data
-
-To set-up scripts:  
+To set-up python3 scripts in this repository:  
 `export PATH=$PATH:<path_to_LOGen>/assist_ont_processing`
 
+## Pipeline
+
+Detailed below are steps to process raw ONT data from multiple samples and datasets. 
+
+1. Basecall each flow cell (using *Guppy*) and filter ONT raw reads (Q>7)
+2. Demultiplex basecalled reads in each run using [*Porechop*](https://github.com/rrwick/Porechop) if multiplexing (barcodes) was performed 
+3. Align ONT raw reads from each sample to the reference genome using *Minimap2*
+4. Correct ONT aligned reads from each sample using [*TranscriptClean*](https://github.com/mortazavilab/TranscriptClean) (Note: this step may be redundant if using super accuracy basecaller)
+5. Concatenate corrected fasta files (output from *TranscriptClean*) from all the samples to generate one merged fasta file (`merged.fasta`)
+6. Run [`adapt_cupcake_to_ont.py`](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/adapt_cupcake_to_ont.py) to generate `sample_id.csv`, which documents the origin of ONT corrected reads prior to merging (used later to generate abundance file)
+7. Re-align ONT corrected reads (`merged.fasta`) to reference genome using [*pbmm2*](https://github.com/PacificBiosciences/pbmm2)
+7. Collapse ONT `merged.fasta` using [*Iso-Seq3 collapse*](https://isoseq.how/classification/isoseq-collapse.html), which outputs: `<prefix>.fasta`, `<prefix>.gff`, `<prefix>.group_stat.txt`, `<prefix>.read_stat.txt`, `<prefix>.abundance.txt`
+8. Run [`demux_cupcake_collapse.py`](https://github.com/SziKayLeung/LOGen/blob/master/assist_ont_processing/demux_cupcake_collapse.py) with `sample_id.csv` and `<prefix>.group_stat.txt` to generate an abundance file (expression matrix) at a sample-level
+9. Annotate and filter ONT dataset (now merged, aligned and collapsed) with *SQANTI3* using `<prefix>.gff` as input
+
+Note: `adapt_cupcake_to_ont.py` and `demux_cupcake_collapse.py` were written to adapt Iso-Seq3/cupcake collapse to ONT (rather than Iso-Seq) data.
+
 #
-#### Collapse ONT reads
+#### After read correction using *TranscriptClean*
 
-To run one sample (`<sample_fasta>`) using E.Tseng's [`collapse_isoforms_by_sam.py`](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step):
+Shown below are example commands to process ONT data after correction with *TranscriptClean*.
 
 ```
-# align with minimap2 and sort
-# <genome_fasta> = reference fasta
-minimap2 -ax splice -t 30 -uf --secondary=no -C5 ${genome_fasta} ${sample_fasta} > ${samplename}.fastq.sam 
-sort -k 3,3 -k 4,4n ${samplename}.fastq.sam > ${samplename}.fastq.sorted.sam
+# concatenate ONT corrected fasta to one dataset
+tclean_fa=$(ls ${<path_to_transcript_clean_dir>)/*.fa) 
+cat ${tclean_fa} > merged.fa
 
-# run cupcake collapse
-python collapse_isoforms_by_sam.py --input ${sample_fasta} -s ${samplename}.fastq.sorted.sam --dun-merge-5-shorter -c 0.85 -i 0.95 -o ${samplename} 
+# generate supplementary sample file (merged_sample_id.csv) as input downstream 
+adapt_cupcake_to_ont.py <path_to_transcript_clean_dir> -o merged 
 
-# generate file documenting ID from original raw reads to obtain abundance
-generate_ont_clustered_cupcake.py --cluster ${id_file} --o ${samplename}_cluster_id.csv
+# align merged ONT corrected  
+pbmm2 align --preset ISOSEQ --sort ${genome.fasta} merged.fasta merged_mapped.bam --log-level TRACE --log-file merged.log
 
-# run cupcake abundance 
-get_abundance_post_collapse.py ${samplename} ${samplename}_cluster_id.csv
+# isoseq3 collapse
+isoseq3 collapse merged_mapped.bam merged_collapse.gff --do-not-collapse-extra-5exons
 
-# generating file for downstream demultiplex
-demux_ont_samples.py --dir ${dir_to_reads} --o ${path_to_output}/${samplename}_sample_id.csv
+# generate abundance file 
+demux_cupcake_collapse.py merged_collapse.read_stat.txt merged_sample_id.csv 
 
-# run cupcake demultiplex
-demux_isoseq_with_genome.py --mapped_fafq ${sample_fasta} \
-    --read_stat ${samplename}.read_stat.txt \
-    --classify_csv ${path_to_output}/${samplename}_sample_id.csv \
-    -o ${samplename}_fl_count.txt
-```
+# annotate and filter
+sqanti3_qc.py merged_collapse.gff ${genome.gtf} ${genome.fasta}
 
-To run one sample using Iso-Seq3 collapse using [Iso-Seq3 collapse](https://isoseq.how/classification/isoseq-collapse.html)
-```
-pbmm2 align --preset ISOSEQ --sort ${genome_fasta} ${sample_fasta} ${samplename}_mapped.bam --log-level TRACE --log-file collapsed.log
-isoseq3 collapse ${samplename}_mapped.bam ${samplename}_collapse.gff --do-not-collapse-extra-5exons
 ```
