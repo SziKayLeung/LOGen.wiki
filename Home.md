@@ -22,4 +22,8 @@ To run functions, read in `<sample>_classification.txt` file using:
 
 ###  Differential expression analysis
 Current script dump to maintain. Scripts to input results after running tappAS, running linear regression etc...
-#
+
+###  Miscellaneous 
+* `replace_filenames_with_csv.py`: Replace multiple file names in a directory using reference csv file  
+* `search_fasta_by_sequence.py`: Subset fasta based on sequence 
+* `subset_fasta_gtf.py`: Subset gtf, fasta and bed files based on list of transcript IDs 
