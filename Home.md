@@ -3,8 +3,8 @@ Welcome to the **LO**ng-read **Gen**eral scripts wiki!
 This is a GitHub repo of (mostly independent) Python/R scripts that I developed to analyse data from long-read sequencing experiments. Purpose of scripts vary from generating txt files to run community tools (example pipelines), generating plots post-SQANTI, running differential expression analyses to more custom applications.  
 
 #
-###  Processing ONT raw data
-
+###  [Processing ONT raw data](https://github.com/SziKayLeung/LOGen/wiki/Processing-ONT-raw-data) 
+A pipeline for processing raw ONT reads from transcriptome cDNA processing, using research community tools (i.e. _Porechop_,_Minimap2_,_SQANTI3_) and own custom scripts. 
 
 #
 ###  Data exploration post-SQANTI
@@ -24,7 +24,7 @@ To run functions, read in `<sample>_classification.txt` file using:
 Current script dump to maintain. Scripts to input results after running tappAS, running linear regression etc...
 #
  
-###  Miscellaneous 
+###  [Miscellaneous](https://github.com/SziKayLeung/LOGen/wiki/Miscellaneous-Scripts)
 * `replace_filenames_with_csv.py`: Replace multiple file names in a directory using reference csv file  
 * `search_fasta_by_sequence.py`: Subset fasta based on sequence 
 * `subset_fasta_gtf.py`: Subset gtf, fasta and bed files based on list of transcript IDs 
