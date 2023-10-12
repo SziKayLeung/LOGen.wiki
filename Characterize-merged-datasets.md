@@ -21,7 +21,7 @@ optional arguments:
 
 **Pre-requisite**  
 
-**Usage**  
+**Command**  
 
 ```
 colour_transcripts_by_countandpotential.py \
@@ -34,7 +34,36 @@ colour_transcripts_by_countandpotential.py \
  --output=output 
 ```
 
-#### Mandatory inputs
+**Detailed usage**  
+```
+usage: colour_transcripts_by_countandpotential.py [-h] [--bed BED]
+                                                  [--cpat CPAT]
+                                                  [--noORF NOORF] [--a A]
+                                                  [--o O] [-s {human,mouse}]
+                                                  [-d DIR]
+
+Colour Transcripts from ONT and Iso-Seq Targeted Transcriptome by abundance
+and coding potential
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --bed BED, --input_bed BED
+                        Sorted bed12 file from the final merged dataset
+  --cpat CPAT, --cpat_ORF CPAT
+                        CPAT output file of best ORFs
+  --noORF NOORF, --CPAT_noORF NOORF
+                        CPAT output file of transcripts with no ORFs
+  --a A, --abundance A  Abundance file of FL reads from final merged dataset
+  --o O, --output O     Output coloured bed12 file from the final merged
+                        dataset. Default: output
+  -s {human,mouse}, --species {human,mouse}
+                        Directory for output files. Default: Directory of
+                        input bed.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory of
+                        input bed.
+```
+
+**Mandatory inputs**
 * Abundance file (two different formats can be used as input):   
    a. Merged full-length reads per isoform across all samples: generates one bed file (`<output>_coloured.bed12`)  
    b. Full-length reads per isoform across samples that are unique or common to phenotype/genotype: generates three bed files<br> `<output>_concat_counts_coloured.bed12`: transcripts detected in both datasets, note the shading is based on the sum of reads across both datasets<br>
@@ -68,42 +97,15 @@ S3,control
 
 * Bed file of the dataset
 
-#### Optional inputs
+**Optional inputs**
 * Coding potential: if input is not available, isoforms will be shaded in black by abundance
    * --cpat
    * --noORF 
    * --species <human/mouse> to determine threshold (default) for coding potential
 * Output directory: default directory is current directory with existing bed file
 
-```
-usage: colour_transcripts_by_countandpotential.py [-h] [--bed BED]
-                                                  [--cpat CPAT]
-                                                  [--noORF NOORF] [--a A]
-                                                  [--o O] [-s {human,mouse}]
-                                                  [-d DIR]
-
-Colour Transcripts from ONT and Iso-Seq Targeted Transcriptome by abundance
-and coding potential
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --bed BED, --input_bed BED
-                        Sorted bed12 file from the final merged dataset
-  --cpat CPAT, --cpat_ORF CPAT
-                        CPAT output file of best ORFs
-  --noORF NOORF, --CPAT_noORF NOORF
-                        CPAT output file of transcripts with no ORFs
-  --a A, --abundance A  Abundance file of FL reads from final merged dataset
-  --o O, --output O     Output coloured bed12 file from the final merged
-                        dataset
-  -s {human,mouse}, --species {human,mouse}
-                        Directory for output files. Default: Directory of
-                        input bed.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory of
-                        input bed.
-```
-
-#### Output colour codes
+**Output colour codes**<br>
+<br>
 ![image](https://github.com/SziKayLeung/LOGen/assets/33493350/cf02e994-4e8a-42f6-b07f-d18b66bb7c02)
 
 #
