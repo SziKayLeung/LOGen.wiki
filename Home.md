@@ -20,6 +20,12 @@ To run functions, read in `<sample>_classification.txt` file using:
 * `SQANTI_class_preparation(<sample>_classification.txt, nstandard)` if expression is not included
 #
 
+###  [Characterize merged datasets](https://github.com/SziKayLeung/LOGen/wiki/Characterize-merged-datasets)
+* `subset_targetgenes_classfiles.py`: Subset SQANTI classification file based on genes and reads
+* `colour_transcripts_by_countandpotential.py`: Colour bed file by abundance and coding potential
+* `extract_fasta_bestorf.py`: Create a fasta file based on best ORF defined from CPAT
+#
+
 ###  Differential expression analysis
 Current script dump to maintain. Scripts to input results after running tappAS, running linear regression etc...
 #
